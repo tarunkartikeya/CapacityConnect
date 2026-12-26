@@ -1,98 +1,153 @@
-# CAPACITY CONNECT
-### Digital Capacity Building & Learning Management Portal
+# CapacityConnect
 
-**CAPACITY CONNECT** is an enterprise-grade digital capacity building and learning management platform engineered around three foundational pillars:
-1. **Training Delivery** (modular courses, interactive quizzes, video/markdown lessons, and virtual workshops).
-2. **Competency Development** (Level 1–5 proficiency frameworks, live personal Skill Radars, team heatmaps, and AI career gap planning).
-3. **Peer Knowledge Sharing** (engineering wiki articles, peer upvotes, and "Ask an Expert" Q&A routing).
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
+
+**Live Deployment:** [https://capacity-connect-sih-2026.vercel.app](https://capacity-connect-sih-2026.vercel.app) *(repository homepage metadata; not live-probed during this audit)*
+
+CapacityConnect is an interactive **frontend-only hackathon prototype** (Smart India Hackathon 2026 concept) illustrating a digital capacity-building and learning management portal built with Next.js 14 (App Router), React 18, TypeScript, and Tailwind CSS. All workflows, data, authentication, quizzes, and credential checks run strictly in client-side React state (`useState`) with no backend, database, or external API integrations.
 
 ---
 
-## 🏛️ System Architecture
+## Key Features (Client-Side Prototype)
 
+- **Four Role Portal Views:** Dedicated UI dashboards for Learner (`/learner`), Manager (`/manager`), Trainer (`/trainer`), and Super Admin (`/admin`), alongside landing (`/`), login (`/login`), signup (`/signup`), and verification (`/verify/[code]`) routes.
+- **Competency Visualization:** Interactive SVG `SkillRadar` and `CompetencyHeatmap` components across Level 1–5 competency ratings seeded in `src/data/capacityData.ts`.
+- **Deterministic Skill Gap Calculator (`SkillGapAdvisor.tsx`):** Compares user competency levels against target job-role requirements using arithmetic deltas (`requiredLevel - currentLevel`), readiness percentage, and course filtering.
+- **Interactive UI Components:** Course player modal, session booking UI, peer wiki/Q&A UI with upvoting and posting in memory, `Ctrl+K` command palette, notification drawer, and demo control bar.
+
+---
+
+## Technology Stack
+
+From `package.json`:
+
+- **Framework:** Next.js 14.2 (App Router), React 18.3, TypeScript 5.5
+- **Styling & Motion:** Tailwind CSS 3.4, PostCSS, Autoprefixer, Framer Motion 11.3, Lucide React, `canvas-confetti`, `clsx`, `tailwind-merge`
+- **External Static Resources:** Google Fonts (`Inter`, `JetBrains Mono`) and remote avatar image URLs
+
+*No backend framework, database, ORM, auth SDK, AI SDK, or test runner is installed.*
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Layout["AppLayoutWrapper + AppStateProvider (In-Memory useState)"]
+    Data["src/data/capacityData.ts (Seeded Arrays)"]
+    Routes["App Router Pages: /, /login, /signup, /learner, /manager, /trainer, /admin, /verify/[code]"]
+    Components["UI Modules: SkillRadar, Heatmap, CoursePlayerModal, QuizModal*, KnowledgeHub, CommandPalette"]
+
+    Data --> Layout
+    Layout --> Routes
+    Routes --> Components
 ```
-                               ┌──────────────────────────────────────────────┐
-                               │               CAPACITY CONNECT               │
-                               │        Enterprise Unified Data Layer         │
-                               └──────────────────────┬───────────────────────┘
-                                                      │
-              ┌─────────────────────────┬─────────────┴───────────┬─────────────────────────┐
-              │                         │                         │                         │
-              ▼                         ▼                         ▼                         ▼
-   ┌────────────────────┐    ┌────────────────────┐    ┌────────────────────┐    ┌────────────────────┐
-   │  Employee Learner  │    │   People Manager   │    │    L&D Trainer     │    │    Super Admin     │
-   │    (/learner)      │    │     (/manager)     │    │     (/trainer)     │    │      (/admin)      │
-   ├────────────────────┤    ├────────────────────┤    ├────────────────────┤    ├────────────────────┤
-   │ • Live Skill Radar │    │ • Team Heatmap     │    │ • Course Builder   │    │ • Master Framework │
-   │ • AI Gap Advisor   │    │ • 1-Click Nudges   │    │ • AI Quiz Gen      │    │ • Org-Wide Heatmap │
-   │ • Course Player    │    │ • Nominations      │    │ • Cohort Analytics │    │ • ROI Analytics    │
-   │ • Knowledge Hub    │    │ • At-Risk Queue    │    │ • Live Workshops   │    │ • User Directory   │
-   └────────────────────┘    └────────────────────┘    └────────────────────┘    └────────────────────┘
+
+*\*Client-side simulation; state resets completely on browser refresh.*
+
+---
+
+## Project Structure
+
+```text
+CapacityConnect/
+├── src/
+│   ├── app/                   # page, login, signup, learner, manager, trainer, admin, verify/[code]
+│   ├── components/
+│   │   ├── ai/                # SkillGapAdvisor (deterministic arithmetic)
+│   │   ├── competency/        # CompetencyHeatmap, SkillRadar
+│   │   ├── courses/           # AIQuizGeneratorModal (mocked), CoursePlayerModal
+│   │   ├── knowledge/         # KnowledgeHub
+│   │   ├── landing/           # ArchitectureDiagram, EcosystemCanvas
+│   │   ├── shell/             # AppHeader, AppSidebar, CommandPalette, DemoControlBar, NotificationCenter
+│   │   └── ui/                # AttendanceMeter, Badge, SimpleChart, StatCard
+│   ├── context/AppStateContext.tsx
+│   └── data/
+│       ├── capacityData.ts    # Active seeded dataset
+│       └── mockDatabase.ts    # Unused leftover file
+├── PITCH.md
+├── next.config.mjs
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── README.md
 ```
 
 ---
 
-## 🚀 Judges' Quick Tour (Test in 2 Minutes)
+## Prerequisites
 
-Follow these direct steps to evaluate all competition-winning differentiators:
-
-### 1. Multi-Role Gatekeeper (`/login`)
-- Navigate to **[http://localhost:3000/login](http://localhost:3000/login)**.
-- Notice the **1-Click Judge Fast-Pass buttons** for all 4 roles (**Learner**, **Manager**, **Trainer**, **Super Admin**).
-- Click **"Learner (Alex R.)"** to enter the Employee Learner workspace.
-
-### 2. Live Skill Radar & AI Skill Gap Advisor (`/learner`)
-- Scroll to the **Skill Radar Matrix**: view Alex Rivera's live 1–5 competency levels compared against the *Senior Cloud Solutions Architect* benchmark.
-- In the **AI Skill Gap Advisor**, switch the target career role to see real-time gap calculations and auto-synthesized course pathways.
-- Scroll to **Active Learning Curricula** and click **"Continue Lesson & Take Quiz"** on *Production Kubernetes*.
-- Answer the quiz questions (or click **"Level-Up Skill"** in the floating bottom Demo Bar):
-  - Notice the instant **+250 XP**, course completion, and **immediate level-up of Kubernetes to Level 3 on the Skill Radar**!
-
-### 3. People Manager Hub & 1-Click Nudge System (`/manager`)
-- Click **"Manager"** in the bottom Demo Bar or top profile switcher.
-- Explore the **Team Competency Heatmap** (color-coded L1–L5 matrix). Click any cell to view assessment logs.
-- In the **At-Risk Learners Queue**, click **"1-Click Nudge"** on Devon Reed to dispatch an immediate encouragement alert.
-
-### 4. Trainer Studio & AI Quiz Generator (`/trainer`)
-- Click **"Trainer"** in the bottom Demo Bar.
-- Click **"AI Quiz Synthesizer"**: paste technical markdown and click **"Generate Auto-Graded Assessment"** to see instant 3-question MCQ generation with explanations.
-
-### 5. Public Certificate Verification (`/verify/CERT-CC-84920`)
-- Navigate to **[http://localhost:3000/verify/CERT-CC-84920](http://localhost:3000/verify/CERT-CC-84920)**.
-- View the authentic digital credential verifying candidate name, score, issue date, and SHA-256 verification status.
+- **Node.js 18+** and `npm`
 
 ---
 
-## 🔑 Pre-Configured Demo Credentials
-
-| Role | Name & Title | Email | Access Path |
-| :--- | :--- | :--- | :--- |
-| **Learner** | Alex Rivera (Fullstack Dev L2) | `alex.rivera@capacityconnect.io` | `/learner` |
-| **Manager** | Sarah Chen (Director of Eng) | `sarah.chen@capacityconnect.io` | `/manager` |
-| **Trainer** | Marcus Vance (Principal L&D) | `marcus.vance@capacityconnect.io` | `/trainer` |
-| **Admin** | Dr. Elena Rostova (Chief Learning Officer) | `elena.rostova@capacityconnect.io` | `/admin` |
-
----
-
-## 🛠️ Tech Stack & Architecture Justification
-
-- **Next.js 14 (App Router) + React 18**: High-performance streaming SSR and statically optimized routes for instant loading.
-- **TypeScript**: Strict type-safe models for competencies, proficiency levels, and role permissions.
-- **Tailwind CSS + Glassmorphic Design System**: Modern enterprise SaaS UI inspired by Linear, Notion, and Coursera for Business.
-- **SVG Skill Radar & Canvas Ecosystem**: Interactive 60fps data visualizations without heavy external bundle overhead.
-- **Universal Search (`Ctrl + K`)**: Instant keyboard-driven navigation across courses, competencies, and wiki articles.
-
----
-
-## 📦 Setup & Local Run
+## Installation and Setup
 
 ```bash
-# 1. Install dependencies
+git clone https://github.com/tarunkartikeya/CapacityConnect.git
+cd CapacityConnect
 npm install
-
-# 2. Run development server
 npm run dev
-
-# 3. Open in browser
-http://localhost:3000
 ```
+
+Open `http://localhost:3000`.
+
+### Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## Environment Variables
+
+None required.
+
+---
+
+## Testing and Validation
+
+- No automated tests, test runner, or test scripts are present.
+- Local `npm install` / `npm run build` were **not executed** during this audit.
+
+---
+
+## Important Prototype Limitations (Mocked & Simulated Behavior)
+
+This repository is strictly a **UI/UX concept prototype**. The following items advertised in the UI/pitch are mocked in client code:
+
+1. **No persistence or backend:** Zero API routes, zero database, zero `fetch()`/`axios` calls, and zero `localStorage` usage. Every user action resets on page reload.
+2. **Simulated "AI Quiz Generator" (`AIQuizGeneratorModal.tsx`):** Ignores input text, waits `800ms` via `setTimeout`, and always returns the same three hardcoded Kubernetes multiple-choice questions.
+3. **Deterministic "AI Skill Gap Advisor" (`SkillGapAdvisor.tsx`):** Performs simple subtraction and `.filter()` matching against seeded data — no LLM or ML model is involved.
+4. **Simulated Certificate Verification (`src/app/verify/[code]/page.tsx`):** Displays a hardcoded static hash string and falls back to the first seeded certificate for unknown codes, displaying them as verified.
+5. **Client-side demo auth & RBAC bypass:** Demo accounts default to authenticated `learner` state, share a hardcoded demo passcode in the client bundle (`AppStateContext.tsx`), and portal pages include 1-click demo activation buttons that sign directly into elevated roles.
+6. **Leftover template artifacts:** `package.json` retains `"name": "smart-campus-os"`, `ArchitectureDiagram.tsx` still displays college/ERP `"Smart Campus OS"` copy, and `src/data/mockDatabase.ts` is unused.
+7. **Build config:** `next.config.mjs` sets `eslint: { ignoreDuringBuilds: true }`.
+
+---
+
+## Future Improvements
+
+- Replace in-memory state with a real backend API and relational database (e.g., Next.js Route Handlers + PostgreSQL).
+- Implement real authentication and server-side RBAC (removing hardcoded passcodes and 1-click admin buttons).
+- Integrate an LLM API behind a server route for genuine quiz generation and competency recommendations.
+- Issue signed/hashed credentials returning HTTP `404` for unknown verification codes.
+- Remove leftover `"smart-campus-os"` references and unused `mockDatabase.ts`, re-enable ESLint during builds, and add automated tests.
+
+---
+
+## Contributors
+
+- **Bhavana Tarun Bala Anjani Kartikeya** (`tarunkartikeya` / `klu-2500030890`) — sole contributor in git history (6 commits).
+
+---
+
+## License
+
+No `LICENSE` file is currently present in this repository. All rights reserved by the author until a license is added.
